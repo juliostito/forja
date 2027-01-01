@@ -40,7 +40,7 @@ struct Exercise: Identifiable, Hashable, Codable, Sendable {
     }
 
     var targetSummary: String {
-        let range = unit == .seconds ? "\(repLow)-\(repHigh) s" : "\(repLow)-\(repHigh)"
+        let range = unit == .seconds ? "\(repLow)–\(repHigh) s" : "\(repLow)–\(repHigh)"
         var text = "\(sets) × \(range)"
         if isUnilateral { text += " /lado" }
         if let tempo { text += " · tempo \(tempo)" }

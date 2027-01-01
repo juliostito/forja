@@ -162,7 +162,8 @@ final class TrainingAdvisorTests: XCTestCase {
         ])
         XCTAssertEqual(TrainingStats.weekCount(days: week, now: date(2026, 1, 11, hour: 20), calendar: calendar), 3)
         XCTAssertEqual(TrainingStats.weekCount(days: week, now: date(2026, 1, 8, hour: 20), calendar: calendar), 3)
-        XCTAssertEqual(TrainingStats.weekCount(days: week, now: date(2026, 1, 5, hour: 5), calendar: calendar), 1)
+        // Cuenta la semana completa (lunes a domingo) aunque hoy sea lunes, igual que la PWA.
+        XCTAssertEqual(TrainingStats.weekCount(days: week, now: date(2026, 1, 5, hour: 5), calendar: calendar), 3)
 
         // El domingo 11 sigue en la misma semana (lunes 5 a domingo 11); el lunes 12 abre otra.
         let next = records([done("2026-01-11"), done("2026-01-12")])
