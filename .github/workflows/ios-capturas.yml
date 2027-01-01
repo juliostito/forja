@@ -1,0 +1,43 @@
+name: iOS capturas de pantalla
+
+on:
+  push:
+    branches:
+      - claude/ios-media-gemini
+    paths:
+      - "apps/ios/**"
+      - ".github/workflows/ios-capturas.yml"
+  workflow_dispatch:
+
+jobs:
+  capturas:
+    name: Renderizar pantallas principales
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar test de capturas
+        env:
+          TEST_RUNNER_FORJA_SHOTS_DIR: ${{ github.workspace }}/out/shots
+        shell: bash
+        run: |
+          set -euo pipefail
+          UDID="$(xcrun simctl list devices available | grep -E '^[[:space:]]+iPhone' | grep -Eo '[0-9A-Fa-f-]{36}' | head -n 1)"
+          xcodebuild test \
+            -project apps/ios/Forja.xcodeproj \
+            -scheme Forja \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -only-testing:ForjaTests/ScreenshotTests \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -n 40
+
+      - name: Subir capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-pantallas
+          path: out/shots
+          if-no-files-found: warn
+          retention-days: 30

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7ECB0CDB0047BFA7A47CD844 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C01CBDEE773C310682E1C87 /* ScreenshotTests.swift */; };
 		F7561F695CB1979180046FA3 /* GeminiNutritionParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0327EBA66C1753CDC21C657D /* GeminiNutritionParserTests.swift */; };
 		8CCD560D64A7553C35A4630F /* ProteinGoalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B15CB3956C781702B3FB4AB /* ProteinGoalTests.swift */; };
 		38E011AEBCCC5333D0EB256C /* RecalibrationEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39E0418384D2A19713DDA122 /* RecalibrationEngineTests.swift */; };
@@ -76,6 +77,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		7C01CBDEE773C310682E1C87 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenshotTests.swift"; sourceTree = "<group>"; };
 		0327EBA66C1753CDC21C657D /* GeminiNutritionParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GeminiNutritionParserTests.swift"; sourceTree = "<group>"; };
 		0B15CB3956C781702B3FB4AB /* ProteinGoalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProteinGoalTests.swift"; sourceTree = "<group>"; };
 		39E0418384D2A19713DDA122 /* RecalibrationEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecalibrationEngineTests.swift"; sourceTree = "<group>"; };
@@ -235,6 +237,7 @@
 				50722BB1EAA1C927767D8696 /* CoachContentTests.swift */,
 				3F3C9CEDB648D8C0D495E1C9 /* DumbbellAssemblyTests.swift */,
 				50512D8E8A275DE165846073 /* ExerciseCatalogTests.swift */,
+				7C01CBDEE773C310682E1C87 /* ScreenshotTests.swift */,
 				0327EBA66C1753CDC21C657D /* GeminiNutritionParserTests.swift */,
 				0B15CB3956C781702B3FB4AB /* ProteinGoalTests.swift */,
 				39E0418384D2A19713DDA122 /* RecalibrationEngineTests.swift */,
@@ -405,6 +408,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7ECB0CDB0047BFA7A47CD844 /* ScreenshotTests.swift in Sources */,
 				F7561F695CB1979180046FA3 /* GeminiNutritionParserTests.swift in Sources */,
 				8CCD560D64A7553C35A4630F /* ProteinGoalTests.swift in Sources */,
 				38E011AEBCCC5333D0EB256C /* RecalibrationEngineTests.swift in Sources */,
