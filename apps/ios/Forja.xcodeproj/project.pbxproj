@@ -7,6 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B33D34B078B5164659D13BE /* ExerciseAnimationGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866F0F1D580113AACF699FEC /* ExerciseAnimationGalleryView.swift */; };
+		69271265A3640D87413F9A9A /* ExerciseAnimationLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 323939EDDCFFE1818F54B172 /* ExerciseAnimationLibrary.swift */; };
+		73B06537DAB822DC6072D490 /* ExerciseAnimationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D394CF18396BAB4A9395912 /* ExerciseAnimationModels.swift */; };
+		59CA58E8D3772F6B8B3337AD /* ExerciseAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8047ACB058DB4C8A7882552B /* ExerciseAnimationView.swift */; };
+		60D7B4EEC758B89D90267866 /* GeminiNutritionParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D9E207D4A7541D5941BF319 /* GeminiNutritionParser.swift */; };
+		1B2289D7E9F56522F00A345A /* GeminiSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA97D5B82D443E26A1111CC /* GeminiSettingsView.swift */; };
+		7365303A19FFCBD89C52747D /* GeminiVisionClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1528F1D1BB0B281527923E07 /* GeminiVisionClient.swift */; };
+		C1503E031AED9CFC818A6B1F /* ImagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD0901584C0A6C963E792DA /* ImagePickerView.swift */; };
+		742A22915FCEFB26BBF0233F /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 301734EE29ED6EF7D14E0E14 /* KeychainService.swift */; };
+		EC4548A18A732A2C37F8E333 /* MealPhotoStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C767ED3B5D05A401B75DE /* MealPhotoStorage.swift */; };
+		46D328127E249B4F94C92E02 /* MealPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 088F1E5D1BCD65AF26F6E358 /* MealPhotoView.swift */; };
+		4A25BE1E7891BF37FD6D6835 /* NutritionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5B07A608C3CC3CD1EA816D /* NutritionModels.swift */; };
+		79B0B27105D82AAED5FA7969 /* NutritionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A7268206D4099311791113C /* NutritionRepository.swift */; };
+		48F7E78C7940B08A1A9FE2D2 /* NutritionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288FD61A8641C6C709DCECFA /* NutritionStore.swift */; };
+		6E1387DD4876A46B296A0035 /* AICoachEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968E5658AAE05D845A2CAA3A /* AICoachEngine.swift */; };
+		F39117173BBC1A0D8700F9C6 /* AICoachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA4290F60CAA949BDA03D93 /* AICoachView.swift */; };
+		F4A02AFE59682C76BF462F8B /* RecalibrationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A23A80C27D7D2EEBD86D31 /* RecalibrationEngine.swift */; };
+		3973C4A4CA8F2A55EA6A781B /* SharedRoutineSupabaseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 246B1B26CFC29F13706F7AF2 /* SharedRoutineSupabaseAdapter.swift */; };
+		12262FB45FCFF8D62A70F9B7 /* TravelModeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1ED5975B6151DF30A668D78 /* TravelModeEngine.swift */; };
+		E8451D504CDE0C0B5B879CB9 /* WeeklySummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4DF0E7D0AC20BC53871474 /* WeeklySummaryView.swift */; };
 		A2A025231669002A3BF41665 /* ForjaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C4B9612D9C01B102183BD2 /* ForjaApp.swift */; };
 		87F82EE82BA552CB33E7D1E2 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A619D00AE37EEFD9220599 /* RootView.swift */; };
 		F09E927A25F7627C9A665B74 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CE133925FB581F536ECE7B /* Theme.swift */; };
@@ -49,6 +69,26 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		866F0F1D580113AACF699FEC /* ExerciseAnimationGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseAnimationGalleryView.swift"; sourceTree = "<group>"; };
+		323939EDDCFFE1818F54B172 /* ExerciseAnimationLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseAnimationLibrary.swift"; sourceTree = "<group>"; };
+		5D394CF18396BAB4A9395912 /* ExerciseAnimationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseAnimationModels.swift"; sourceTree = "<group>"; };
+		8047ACB058DB4C8A7882552B /* ExerciseAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseAnimationView.swift"; sourceTree = "<group>"; };
+		8D9E207D4A7541D5941BF319 /* GeminiNutritionParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GeminiNutritionParser.swift"; sourceTree = "<group>"; };
+		EDA97D5B82D443E26A1111CC /* GeminiSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GeminiSettingsView.swift"; sourceTree = "<group>"; };
+		1528F1D1BB0B281527923E07 /* GeminiVisionClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GeminiVisionClient.swift"; sourceTree = "<group>"; };
+		8CD0901584C0A6C963E792DA /* ImagePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImagePickerView.swift"; sourceTree = "<group>"; };
+		301734EE29ED6EF7D14E0E14 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeychainService.swift"; sourceTree = "<group>"; };
+		B71C767ED3B5D05A401B75DE /* MealPhotoStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MealPhotoStorage.swift"; sourceTree = "<group>"; };
+		088F1E5D1BCD65AF26F6E358 /* MealPhotoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MealPhotoView.swift"; sourceTree = "<group>"; };
+		4F5B07A608C3CC3CD1EA816D /* NutritionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NutritionModels.swift"; sourceTree = "<group>"; };
+		9A7268206D4099311791113C /* NutritionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NutritionRepository.swift"; sourceTree = "<group>"; };
+		288FD61A8641C6C709DCECFA /* NutritionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NutritionStore.swift"; sourceTree = "<group>"; };
+		968E5658AAE05D845A2CAA3A /* AICoachEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AICoachEngine.swift"; sourceTree = "<group>"; };
+		7CA4290F60CAA949BDA03D93 /* AICoachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AICoachView.swift"; sourceTree = "<group>"; };
+		13A23A80C27D7D2EEBD86D31 /* RecalibrationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecalibrationEngine.swift"; sourceTree = "<group>"; };
+		246B1B26CFC29F13706F7AF2 /* SharedRoutineSupabaseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SharedRoutineSupabaseAdapter.swift"; sourceTree = "<group>"; };
+		D1ED5975B6151DF30A668D78 /* TravelModeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TravelModeEngine.swift"; sourceTree = "<group>"; };
+		4E4DF0E7D0AC20BC53871474 /* WeeklySummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WeeklySummaryView.swift"; sourceTree = "<group>"; };
 		84337AD8D27FCD69AF2C4FC2 /* Forja.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Forja.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DFDED23FA58339F9273F6C84 /* ForjaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ForjaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		20C4B9612D9C01B102183BD2 /* ForjaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForjaApp.swift"; sourceTree = "<group>"; };
@@ -100,6 +140,40 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		F1E250A4F6E83CFCAABAB460 /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				866F0F1D580113AACF699FEC /* ExerciseAnimationGalleryView.swift */,
+				323939EDDCFFE1818F54B172 /* ExerciseAnimationLibrary.swift */,
+				5D394CF18396BAB4A9395912 /* ExerciseAnimationModels.swift */,
+				8047ACB058DB4C8A7882552B /* ExerciseAnimationView.swift */,
+				8D9E207D4A7541D5941BF319 /* GeminiNutritionParser.swift */,
+				EDA97D5B82D443E26A1111CC /* GeminiSettingsView.swift */,
+				1528F1D1BB0B281527923E07 /* GeminiVisionClient.swift */,
+				8CD0901584C0A6C963E792DA /* ImagePickerView.swift */,
+				301734EE29ED6EF7D14E0E14 /* KeychainService.swift */,
+				B71C767ED3B5D05A401B75DE /* MealPhotoStorage.swift */,
+				088F1E5D1BCD65AF26F6E358 /* MealPhotoView.swift */,
+				4F5B07A608C3CC3CD1EA816D /* NutritionModels.swift */,
+				9A7268206D4099311791113C /* NutritionRepository.swift */,
+				288FD61A8641C6C709DCECFA /* NutritionStore.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		F09B11EE69F802FC25313E91 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				968E5658AAE05D845A2CAA3A /* AICoachEngine.swift */,
+				7CA4290F60CAA949BDA03D93 /* AICoachView.swift */,
+				13A23A80C27D7D2EEBD86D31 /* RecalibrationEngine.swift */,
+				246B1B26CFC29F13706F7AF2 /* SharedRoutineSupabaseAdapter.swift */,
+				D1ED5975B6151DF30A668D78 /* TravelModeEngine.swift */,
+				4E4DF0E7D0AC20BC53871474 /* WeeklySummaryView.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
 		518DA81DB9B99529C0C0AEBE = {
 			isa = PBXGroup;
 			children = (
@@ -112,6 +186,8 @@
 		82CF2A43A7100F086D7FCFDD /* Forja */ = {
 			isa = PBXGroup;
 			children = (
+				F1E250A4F6E83CFCAABAB460 /* Media */,
+				F09B11EE69F802FC25313E91 /* Extensions */,
 				20C4B9612D9C01B102183BD2 /* ForjaApp.swift */,
 				E4A619D00AE37EEFD9220599 /* RootView.swift */,
 				C7CE133925FB581F536ECE7B /* Theme.swift */,
@@ -260,6 +336,26 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B33D34B078B5164659D13BE /* ExerciseAnimationGalleryView.swift in Sources */,
+				69271265A3640D87413F9A9A /* ExerciseAnimationLibrary.swift in Sources */,
+				73B06537DAB822DC6072D490 /* ExerciseAnimationModels.swift in Sources */,
+				59CA58E8D3772F6B8B3337AD /* ExerciseAnimationView.swift in Sources */,
+				60D7B4EEC758B89D90267866 /* GeminiNutritionParser.swift in Sources */,
+				1B2289D7E9F56522F00A345A /* GeminiSettingsView.swift in Sources */,
+				7365303A19FFCBD89C52747D /* GeminiVisionClient.swift in Sources */,
+				C1503E031AED9CFC818A6B1F /* ImagePickerView.swift in Sources */,
+				742A22915FCEFB26BBF0233F /* KeychainService.swift in Sources */,
+				EC4548A18A732A2C37F8E333 /* MealPhotoStorage.swift in Sources */,
+				46D328127E249B4F94C92E02 /* MealPhotoView.swift in Sources */,
+				4A25BE1E7891BF37FD6D6835 /* NutritionModels.swift in Sources */,
+				79B0B27105D82AAED5FA7969 /* NutritionRepository.swift in Sources */,
+				48F7E78C7940B08A1A9FE2D2 /* NutritionStore.swift in Sources */,
+				6E1387DD4876A46B296A0035 /* AICoachEngine.swift in Sources */,
+				F39117173BBC1A0D8700F9C6 /* AICoachView.swift in Sources */,
+				F4A02AFE59682C76BF462F8B /* RecalibrationEngine.swift in Sources */,
+				3973C4A4CA8F2A55EA6A781B /* SharedRoutineSupabaseAdapter.swift in Sources */,
+				12262FB45FCFF8D62A70F9B7 /* TravelModeEngine.swift in Sources */,
+				E8451D504CDE0C0B5B879CB9 /* WeeklySummaryView.swift in Sources */,
 				A2A025231669002A3BF41665 /* ForjaApp.swift in Sources */,
 				87F82EE82BA552CB33E7D1E2 /* RootView.swift in Sources */,
 				F09E927A25F7627C9A665B74 /* Theme.swift in Sources */,
