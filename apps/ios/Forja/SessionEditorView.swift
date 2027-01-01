@@ -34,6 +34,22 @@ struct SessionEditorView: View {
         }
     }
 
+    private var animationsCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Técnica en animación")
+                .font(.headline)
+            ForEach(planned) { item in
+                if let spec = ExerciseAnimationLibrary.spec(for: item.exercise.id) {
+                    DisclosureGroup(item.exercise.name) {
+                        ExerciseAnimationView(spec: spec, height: 156)
+                            .padding(.top, 6)
+                    }
+                }
+            }
+        }
+        .forjaCard()
+    }
+
     private var allDone: Bool {
         totalSets > 0 && registeredSets >= totalSets
     }
@@ -43,6 +59,7 @@ struct SessionEditorView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     headerCard
+                    animationsCard
                     if restRemaining > 0 {
                         restBanner
                     }

@@ -3,6 +3,7 @@ import UIKit
 
 struct ProgressTabView: View {
     @EnvironmentObject private var store: ForjaStore
+    @EnvironmentObject private var nutrition: NutritionStore
     @State private var weightText = ""
     @State private var weightMessage: String?
     @State private var weightError = false
@@ -11,6 +12,7 @@ struct ProgressTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    reportLinks
                     statsGrid
                     weightCard
                     targetsCard
@@ -24,6 +26,23 @@ struct ProgressTabView: View {
             .background(ForjaTheme.page.ignoresSafeArea())
             .navigationTitle("Progreso")
         }
+    }
+
+    private var reportLinks: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            NavigationLink {
+                WeeklySummaryView(forjaStore: store, nutritionStore: nutrition)
+            } label: {
+                Label("Resumen semanal: volumen, peso y proteína", systemImage: "calendar.badge.clock")
+            }
+            NavigationLink {
+                RecalibrationView(store: store)
+            } label: {
+                Label("Recalibración cada 4 semanas", systemImage: "gauge.with.dots.needle.33percent")
+            }
+        }
+        .font(.subheadline.weight(.semibold))
+        .forjaCard()
     }
 
     private var statsGrid: some View {

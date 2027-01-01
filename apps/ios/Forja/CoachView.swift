@@ -3,6 +3,7 @@ import SwiftUI
 /// Coach de esta fase: solo los 8 textos fijos de `TOPICS` de la PWA. Sin IA ni reseña dinámica.
 struct CoachView: View {
     @EnvironmentObject private var store: ForjaStore
+    @EnvironmentObject private var nutrition: NutritionStore
 
     private var topics: [CoachTopic] {
         CoachContent.topics(
@@ -44,6 +45,16 @@ struct CoachView: View {
                                 .padding(.vertical, 2)
                         }
                     }
+                }
+
+                Section {
+                    NavigationLink {
+                        AICoachView(forjaStore: store, nutritionStore: nutrition)
+                    } label: {
+                        Label("Coach con IA (Gemini, opcional)", systemImage: "sparkles")
+                    }
+                } footer: {
+                    Text("Envía solo un resumen numérico sin datos personales. Requiere tu clave de Gemini en Ajustes.")
                 }
 
                 Section {
