@@ -1,0 +1,57 @@
+name: iOS IPA sin firmar
+
+on:
+  push:
+    branches:
+      - claude/ios-media-gemini
+    paths:
+      - "apps/ios/**"
+      - ".github/workflows/ios-ipa.yml"
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    name: Empaquetar Forja.ipa sin firmar
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Archivar para dispositivo sin firma
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project apps/ios/Forja.xcodeproj \
+            -scheme Forja \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/Forja.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | tail -n 30
+
+      - name: Empaquetar IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$(find "$RUNNER_TEMP/Forja.xcarchive/Products/Applications" -maxdepth 1 -name '*.app' | head -n 1)"
+          if [ -z "$APP" ]; then
+            echo "No se encontró la app en el archivo" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qr Forja.ipa Payload
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp Forja.ipa "$GITHUB_WORKSPACE/out/Forja.ipa"
+
+      - name: Subir IPA como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Forja-ipa-sin-firmar
+          path: out/Forja.ipa
+          retention-days: 30
