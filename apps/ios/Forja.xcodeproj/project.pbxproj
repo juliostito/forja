@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F7561F695CB1979180046FA3 /* GeminiNutritionParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0327EBA66C1753CDC21C657D /* GeminiNutritionParserTests.swift */; };
+		8CCD560D64A7553C35A4630F /* ProteinGoalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B15CB3956C781702B3FB4AB /* ProteinGoalTests.swift */; };
+		38E011AEBCCC5333D0EB256C /* RecalibrationEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39E0418384D2A19713DDA122 /* RecalibrationEngineTests.swift */; };
+		00C6FCC7AC8D8EF8B3EA955A /* TravelModeEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BACD9C82E11084EC8964F776 /* TravelModeEngineTests.swift */; };
+		38A0D9B88EA82873C6CBFDAB /* TwelveWeekCycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90132959C5A826C5B2B3F2C9 /* TwelveWeekCycleTests.swift */; };
+		47C245A7A6D5F05D58ECB456 /* WeeklySummaryCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8209F3CC2B9A934818B4241 /* WeeklySummaryCalculatorTests.swift */; };
+		54B3AC5AB2B5AD79821DC419 /* RestTimerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49619862DBCC0DC8DB157B24 /* RestTimerController.swift */; };
+		326856A10D652824B343E36D /* StrengthTestsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849D23749D6E9690BBABD14F /* StrengthTestsEngine.swift */; };
 		9B33D34B078B5164659D13BE /* ExerciseAnimationGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866F0F1D580113AACF699FEC /* ExerciseAnimationGalleryView.swift */; };
 		69271265A3640D87413F9A9A /* ExerciseAnimationLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 323939EDDCFFE1818F54B172 /* ExerciseAnimationLibrary.swift */; };
 		73B06537DAB822DC6072D490 /* ExerciseAnimationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D394CF18396BAB4A9395912 /* ExerciseAnimationModels.swift */; };
@@ -52,7 +60,6 @@
 		C605B011AA4657B9FA75D44B /* DumbbellAssemblyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F3C9CEDB648D8C0D495E1C9 /* DumbbellAssemblyTests.swift */; };
 		386E8CBBE97C547F9AFA3671 /* ExerciseCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50512D8E8A275DE165846073 /* ExerciseCatalogTests.swift */; };
 		36FD0FA0AB6D607FFDAA6EB4 /* HealthTextParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BAFADE62FDC5C876DBC8DF /* HealthTextParserTests.swift */; };
-		FF892D0D24EAA7ACB7171BB0 /* PhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530CD384DCF71D348742B99B /* PhaseTests.swift */; };
 		477F7282E0001ECE6BD32B58 /* ProgressionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA56C6064E110C0D5C8633B /* ProgressionEngineTests.swift */; };
 		239A6F9DEEAB3E426979C647 /* RepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9973776A6CC57379DD2EC75D /* RepositoryTests.swift */; };
 		84D92FB43051864D4B7338D9 /* TrainingAdvisorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFB2315336E6855CEB16C30 /* TrainingAdvisorTests.swift */; };
@@ -69,6 +76,14 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0327EBA66C1753CDC21C657D /* GeminiNutritionParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GeminiNutritionParserTests.swift"; sourceTree = "<group>"; };
+		0B15CB3956C781702B3FB4AB /* ProteinGoalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProteinGoalTests.swift"; sourceTree = "<group>"; };
+		39E0418384D2A19713DDA122 /* RecalibrationEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecalibrationEngineTests.swift"; sourceTree = "<group>"; };
+		BACD9C82E11084EC8964F776 /* TravelModeEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TravelModeEngineTests.swift"; sourceTree = "<group>"; };
+		90132959C5A826C5B2B3F2C9 /* TwelveWeekCycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TwelveWeekCycleTests.swift"; sourceTree = "<group>"; };
+		C8209F3CC2B9A934818B4241 /* WeeklySummaryCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WeeklySummaryCalculatorTests.swift"; sourceTree = "<group>"; };
+		49619862DBCC0DC8DB157B24 /* RestTimerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RestTimerController.swift"; sourceTree = "<group>"; };
+		849D23749D6E9690BBABD14F /* StrengthTestsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StrengthTestsEngine.swift"; sourceTree = "<group>"; };
 		866F0F1D580113AACF699FEC /* ExerciseAnimationGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseAnimationGalleryView.swift"; sourceTree = "<group>"; };
 		323939EDDCFFE1818F54B172 /* ExerciseAnimationLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseAnimationLibrary.swift"; sourceTree = "<group>"; };
 		5D394CF18396BAB4A9395912 /* ExerciseAnimationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseAnimationModels.swift"; sourceTree = "<group>"; };
@@ -116,7 +131,6 @@
 		3F3C9CEDB648D8C0D495E1C9 /* DumbbellAssemblyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DumbbellAssemblyTests.swift"; sourceTree = "<group>"; };
 		50512D8E8A275DE165846073 /* ExerciseCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseCatalogTests.swift"; sourceTree = "<group>"; };
 		F5BAFADE62FDC5C876DBC8DF /* HealthTextParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HealthTextParserTests.swift"; sourceTree = "<group>"; };
-		530CD384DCF71D348742B99B /* PhaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhaseTests.swift"; sourceTree = "<group>"; };
 		CBA56C6064E110C0D5C8633B /* ProgressionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProgressionEngineTests.swift"; sourceTree = "<group>"; };
 		9973776A6CC57379DD2EC75D /* RepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RepositoryTests.swift"; sourceTree = "<group>"; };
 		3AFB2315336E6855CEB16C30 /* TrainingAdvisorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrainingAdvisorTests.swift"; sourceTree = "<group>"; };
@@ -164,6 +178,8 @@
 		F09B11EE69F802FC25313E91 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				49619862DBCC0DC8DB157B24 /* RestTimerController.swift */,
+				849D23749D6E9690BBABD14F /* StrengthTestsEngine.swift */,
 				968E5658AAE05D845A2CAA3A /* AICoachEngine.swift */,
 				7CA4290F60CAA949BDA03D93 /* AICoachView.swift */,
 				13A23A80C27D7D2EEBD86D31 /* RecalibrationEngine.swift */,
@@ -219,8 +235,13 @@
 				50722BB1EAA1C927767D8696 /* CoachContentTests.swift */,
 				3F3C9CEDB648D8C0D495E1C9 /* DumbbellAssemblyTests.swift */,
 				50512D8E8A275DE165846073 /* ExerciseCatalogTests.swift */,
+				0327EBA66C1753CDC21C657D /* GeminiNutritionParserTests.swift */,
+				0B15CB3956C781702B3FB4AB /* ProteinGoalTests.swift */,
+				39E0418384D2A19713DDA122 /* RecalibrationEngineTests.swift */,
+				BACD9C82E11084EC8964F776 /* TravelModeEngineTests.swift */,
+				90132959C5A826C5B2B3F2C9 /* TwelveWeekCycleTests.swift */,
+				C8209F3CC2B9A934818B4241 /* WeeklySummaryCalculatorTests.swift */,
 				F5BAFADE62FDC5C876DBC8DF /* HealthTextParserTests.swift */,
-				530CD384DCF71D348742B99B /* PhaseTests.swift */,
 				CBA56C6064E110C0D5C8633B /* ProgressionEngineTests.swift */,
 				9973776A6CC57379DD2EC75D /* RepositoryTests.swift */,
 				3AFB2315336E6855CEB16C30 /* TrainingAdvisorTests.swift */,
@@ -336,6 +357,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				54B3AC5AB2B5AD79821DC419 /* RestTimerController.swift in Sources */,
+				326856A10D652824B343E36D /* StrengthTestsEngine.swift in Sources */,
 				9B33D34B078B5164659D13BE /* ExerciseAnimationGalleryView.swift in Sources */,
 				69271265A3640D87413F9A9A /* ExerciseAnimationLibrary.swift in Sources */,
 				73B06537DAB822DC6072D490 /* ExerciseAnimationModels.swift in Sources */,
@@ -382,12 +405,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F7561F695CB1979180046FA3 /* GeminiNutritionParserTests.swift in Sources */,
+				8CCD560D64A7553C35A4630F /* ProteinGoalTests.swift in Sources */,
+				38E011AEBCCC5333D0EB256C /* RecalibrationEngineTests.swift in Sources */,
+				00C6FCC7AC8D8EF8B3EA955A /* TravelModeEngineTests.swift in Sources */,
+				38A0D9B88EA82873C6CBFDAB /* TwelveWeekCycleTests.swift in Sources */,
+				47C245A7A6D5F05D58ECB456 /* WeeklySummaryCalculatorTests.swift in Sources */,
 				B9C6EC9486B835435779B996 /* CalibrationEngineTests.swift in Sources */,
 				1E190F6EE5A95473C8620CD7 /* CoachContentTests.swift in Sources */,
 				C605B011AA4657B9FA75D44B /* DumbbellAssemblyTests.swift in Sources */,
 				386E8CBBE97C547F9AFA3671 /* ExerciseCatalogTests.swift in Sources */,
 				36FD0FA0AB6D607FFDAA6EB4 /* HealthTextParserTests.swift in Sources */,
-				FF892D0D24EAA7ACB7171BB0 /* PhaseTests.swift in Sources */,
 				477F7282E0001ECE6BD32B58 /* ProgressionEngineTests.swift in Sources */,
 				239A6F9DEEAB3E426979C647 /* RepositoryTests.swift in Sources */,
 				84D92FB43051864D4B7338D9 /* TrainingAdvisorTests.swift in Sources */,

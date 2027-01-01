@@ -9,18 +9,51 @@ struct SessionRoute: Identifiable {
 
 struct TodayView: View {
     @EnvironmentObject private var store: ForjaStore
+    @EnvironmentObject private var nutritionStore: NutritionStore
     @State private var route: SessionRoute?
+    @State private var travelAcceptedBanner = false
+
+    private var travelStatus: TravelModeStatus {
+        TravelModeEngine.evaluate(
+            days: store.days,
+            startDate: store.profile.startDate,
+            calendar: store.calendar
+        )
+    }
+
+    private var currentWeightKg: Double {
+        store.sortedWeights.last?.kg ?? 104
+    }
+
+    private var proteinGoalG: Double {
+        1.8 * currentWeightKg
+    }
+
+    private var todayProteinG: Double {
+        nutritionStore.summary(for: nutritionStore.todayKey).proteinG
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     headerCard
+                    TravelModeCard(status: travelStatus) {
+                        travelAcceptedBanner = true
+                        open(.minimal)
+                    }
+                    if travelAcceptedBanner {
+                        Label("Modo viaje aceptado: se abrió la versión mínima (15 min) para conservar la racha.", systemImage: "airplane")
+                            .font(.footnote)
+                            .foregroundStyle(ForjaTheme.blue)
+                            .forjaCard()
+                    }
                     if let type = store.todaySessionType {
                         sessionCard(for: type)
                     } else {
                         restDayCard
                     }
+                    proteinCard
                     HealthImportCard()
                     tibitsCard
                 }
@@ -51,6 +84,27 @@ struct TodayView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+        }
+        .forjaCard()
+    }
+
+    private var proteinCard: some View {
+        let ratio = min(1.0, max(0.0, todayProteinG / max(1.0, proteinGoalG)))
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label("Proteína de hoy", systemImage: "fork.knife")
+                    .font(.headline)
+                Spacer()
+                Pill(
+                    text: "\(Formatting.oneDecimal(todayProteinG)) / \(Formatting.oneDecimal(proteinGoalG)) g",
+                    color: todayProteinG >= proteinGoalG ? ForjaTheme.green : ForjaTheme.accent
+                )
+            }
+            ProgressView(value: ratio)
+                .tint(todayProteinG >= proteinGoalG ? ForjaTheme.green : ForjaTheme.accent)
+            Text("Meta 1,8 g × \(Formatting.oneDecimal(currentWeightKg)) kg (peso actual).")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
         .forjaCard()
     }
@@ -183,4 +237,5 @@ struct TodayView: View {
 #Preview {
     TodayView()
         .environmentObject(ForjaStore(repository: InMemoryRepository()))
+        .environmentObject(NutritionStore(repository: InMemoryNutritionRepository()))
 }

@@ -50,6 +50,9 @@ struct PlanView: View {
             Text("Fase 1 (semanas 1–8): base, mismas variantes. Semana 9: descarga. Fase 2 (semanas 10–17): variantes más exigentes; semana 18: descarga. Después se repiten bloques de 8 semanas + 1 de descarga.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            Text("Referencia de ciclo de 12 semanas (no activo en PlanEngine aún): descargas en semanas 6 y 12; pruebas de fuerza en semanas 4, 8 y 12.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
         .forjaCard()
     }

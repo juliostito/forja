@@ -275,36 +275,29 @@ enum PlanEngine {
         return max(0, days / 7)
     }
 
-    /// Fases y descargas calcadas de `phase()` de la PWA:
-    /// semanas 1-8 fase 1; 9 descarga; 10-17 fase 2; 18 descarga; después bloques de fase 2.
+    /// Ciclo de 12 semanas: fase 1 semanas 1–5, descarga 6, fase 2 semanas 7–11, descarga 12.
+    /// Pruebas de fuerza en 4, 8 y 12. Se repite cada 12 semanas desde la fecha de inicio.
     static func phase(on date: Date, startDate: Date, calendar: Calendar = .current) -> PhaseInfo {
         let w = weeksIn(on: date, startDate: startDate, calendar: calendar)
-        if w < 8 {
-            let week = w + 1
-            return PhaseInfo(
-                phase: 1,
-                isDeload: false,
-                weekInPhase: week,
-                totalWeek: week,
-                label: "Fase 1 · Base · semana \(week) de 8"
-            )
-        }
-        let k = (w - 8) % 9
-        if k == 0 {
-            return PhaseInfo(
-                phase: w < 9 ? 1 : 2,
-                isDeload: true,
-                weekInPhase: nil,
-                totalWeek: w + 1,
-                label: "Semana de descarga: mitad de series, misma técnica. Tu cuerpo se recupera y vuelve más fuerte."
-            )
-        }
+        return phase12Week(totalWeek: w + 1)
+    }
+
+    static func phase12Week(totalWeek: Int) -> PhaseInfo {
+        let clamped = max(1, totalWeek)
+        let cycleWeek = ((clamped - 1) % 12) + 1
+        let isDeload = cycleWeek == 6 || cycleWeek == 12
+        let phase = cycleWeek <= 6 ? 1 : 2
+        let isTestWeek = cycleWeek == 4 || cycleWeek == 8 || cycleWeek == 12
+        let suffix = isTestWeek ? " · Prueba de fuerza" : ""
+        let label = isDeload
+            ? "Ciclo 12 sem · Semana \(cycleWeek) (descarga)\(suffix)"
+            : "Ciclo 12 sem · Fase \(phase) · Semana \(cycleWeek) de 12\(suffix)"
         return PhaseInfo(
-            phase: 2,
-            isDeload: false,
-            weekInPhase: k,
-            totalWeek: w + 1,
-            label: "Fase 2 · Intensidad · semana \(k) de 8"
+            phase: phase,
+            isDeload: isDeload,
+            weekInPhase: isDeload ? nil : cycleWeek,
+            totalWeek: clamped,
+            label: label
         )
     }
 

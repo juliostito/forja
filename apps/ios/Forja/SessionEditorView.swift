@@ -1,5 +1,4 @@
 import SwiftUI
-import Combine
 
 struct SessionEditorView: View {
     @EnvironmentObject private var store: ForjaStore
@@ -10,12 +9,10 @@ struct SessionEditorView: View {
     let date: Date
 
     @State private var selectedSet: SetRoute?
-    @State private var restRemaining = 0
+    @StateObject private var restTimer = RestTimerController()
     @State private var notesDraft = ""
     @State private var notesLoaded = false
     @State private var notesSaved = false
-
-    private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     private var planned: [PlannedExercise] {
         store.plannedExercises(for: sessionType)
@@ -60,7 +57,7 @@ struct SessionEditorView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     headerCard
                     animationsCard
-                    if restRemaining > 0 {
+                    if restTimer.isRunning && restTimer.remainingSeconds > 0 {
                         restBanner
                     }
                     restButtons
@@ -89,13 +86,14 @@ struct SessionEditorView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") { dismiss() }
+                    Button("Listo") {
+                        restTimer.stop()
+                        dismiss()
+                    }
                 }
             }
-            .onReceive(ticker) { _ in
-                if restRemaining > 0 { restRemaining -= 1 }
-            }
             .onAppear {
+                restTimer.syncWithClock()
                 if !notesLoaded {
                     notesDraft = store.record(for: dayKey)?.notes ?? ""
                     notesLoaded = true
@@ -111,7 +109,7 @@ struct SessionEditorView: View {
                     existing: route.existing,
                     suggestedLoad: route.suggestedLoad,
                     onSaved: {
-                        startRest(restSeconds(for: route.exercise))
+                        restTimer.start(isIsometric: isIsometric(route.exercise))
                     }
                 )
             }
@@ -143,10 +141,10 @@ struct SessionEditorView: View {
     private var restBanner: some View {
         HStack(spacing: 12) {
             Image(systemName: "timer")
-            Text("Descanso: \(Formatting.restTime(restRemaining))")
+            Text("Descanso: \(Formatting.restTime(restTimer.remainingSeconds))")
                 .font(.headline.monospacedDigit())
             Spacer()
-            Button("Saltar") { restRemaining = 0 }
+            Button("Saltar") { restTimer.stop() }
                 .font(.footnote.weight(.semibold))
         }
         .padding(12)
@@ -157,16 +155,16 @@ struct SessionEditorView: View {
     private var restButtons: some View {
         HStack(spacing: 10) {
             Button {
-                startRest(90)
+                restTimer.start(isIsometric: false)
             } label: {
-                Label("Descanso 90 s", systemImage: "timer")
+                Label("Descanso \(RestTimerController.standardSeconds) s", systemImage: "timer")
             }
             .buttonStyle(.bordered)
 
             Button {
-                startRest(45)
+                restTimer.start(isIsometric: true)
             } label: {
-                Label("45 s isométrico", systemImage: "figure.core.training")
+                Label("\(RestTimerController.isometricSeconds) s isométrico", systemImage: "figure.core.training")
             }
             .buttonStyle(.bordered)
         }
@@ -202,12 +200,8 @@ struct SessionEditorView: View {
         .forjaCard()
     }
 
-    private func startRest(_ seconds: Int) {
-        restRemaining = seconds
-    }
-
-    private func restSeconds(for exercise: Exercise) -> Int {
-        exercise.unit == .seconds ? 45 : 90
+    private func isIsometric(_ exercise: Exercise) -> Bool {
+        exercise.unit == .seconds
     }
 }
 
