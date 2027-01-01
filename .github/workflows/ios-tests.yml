@@ -42,11 +42,12 @@ jobs:
           fi
           echo "Simulador elegido: $UDID"
           set -o pipefail
-          xcodebuild test -quiet \
+          xcodebuild test \
             -project apps/ios/Forja.xcodeproj \
             -scheme Forja \
             -destination "platform=iOS Simulator,id=$UDID" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -resultBundlePath "$RUNNER_TEMP/TestResults.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
             | tee "$RUNNER_TEMP/xcodebuild-test.log"
 
@@ -54,9 +55,35 @@ jobs:
         if: failure()
         shell: bash
         run: |
+          if [ -d "$RUNNER_TEMP/TestResults.xcresult" ]; then
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/TestResults.xcresult" --format json > "$RUNNER_TEMP/summary.json" 2>/dev/null || true
+            xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/TestResults.xcresult" --format json > "$RUNNER_TEMP/tests.json" 2>/dev/null || true
+            node -e '
+              const fs = require("fs");
+              const out = [];
+              try {
+                const s = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/summary.json", "utf8"));
+                out.push("RESULT " + s.result + " total=" + s.totalTestCount + " passed=" + s.passedTests + " failed=" + s.failedTests);
+                for (const f of (s.testFailures || [])) out.push((f.testIdentifier || f.testName || "?") + " :: " + (f.failureText || "").replace(/\s+/g, " "));
+              } catch (e) { out.push("summary.json no legible: " + e.message); }
+              try {
+                const t = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/tests.json", "utf8"));
+                const walk = (n) => {
+                  if (!n) return;
+                  if (n.nodeType === "Failure Message" || n.nodeType === "Test Case" && n.result === "Failed")
+                    out.push("[" + n.nodeType + "] " + (n.name || "").replace(/\s+/g, " "));
+                  for (const c of (n.children || [])) walk(c);
+                };
+                for (const n of (t.testNodes || [])) walk(n);
+              } catch (e) { out.push("tests.json no legible: " + e.message); }
+              for (const line of [...new Set(out)].slice(0, 9)) console.log("::error::" + line.slice(0, 600));
+            ' || true
+          else
+            echo "::error::No se genero TestResults.xcresult"
+          fi
           if [ -f "$RUNNER_TEMP/xcodebuild-test.log" ]; then
-            grep -E "(Test Case .*(failed|passed)|Testing failed|error:|failed \\(|BUILD FAILED|Executed [0-9]+ tests)" "$RUNNER_TEMP/xcodebuild-test.log" \
-              | grep -Ev "CoreData:|appintentsmetadataprocessor|Node.js 20" \
+            grep -E "(error:|Testing failed|BUILD FAILED|Executed [0-9]+ tests|Test Case .* failed)" "$RUNNER_TEMP/xcodebuild-test.log" \
+              | grep -Ev "CoreData:|appintentsmetadataprocessor" \
               | tail -n 10 | while IFS= read -r line; do
               echo "::error::$line"
             done || true
