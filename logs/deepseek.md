@@ -315,3 +315,28 @@ proyecto:
    Ninguna vista importa SwiftData.
 5. Tests XCTest y proyecto Xcode quedan **no verificados en Xcode** (máquina Windows sin Swift
    ni Xcode); validación alternativa de la lógica con Node documentada en Fase 1.
+
+---
+
+## Iteración 2 (01-01-2027): CI, ciclo de 12 semanas, tests de fuerza, gráficos, aviso local, copia y hábitos
+
+Nota de entorno: sigo en Windows sin Swift/Xcode. Los archivos sin seguimiento `apps/ios/Forja/Media/`,
+`apps/ios/ForjaTests/Media/` y `logs/gemini.md` son de otra sesión (Gemini); no se tocan, no se
+incluyen en mis commits y no entran al proyecto Xcode desde aquí.
+
+### Paso 0: CI de tests iOS
+
+**Qué haré**: crear `.github/workflows/ios-tests.yml` (macos-latest, elige un simulador iPhone
+disponible y ejecuta `xcodebuild test` del esquema `Forja`, sin firma). Haré push a
+`claude/ios-native-deepseek`, esperaré la corrida real en GitHub Actions, anotaré URL y
+resultado, y corregiré todo lo que falle antes de seguir.
+
+**Archivos**:
+- `.github/workflows/ios-tests.yml`
+- `logs/deepseek.md`
+
+**Criterios de aceptación**:
+- El workflow corre en push a `claude/ios-native-deepseek` (y `workflow_dispatch`), en
+  `macos-latest`, y ejecuta los tests XCTest de `ForjaTests`.
+- La bitácora registra la URL de la última corrida y su resultado real; si falla, se corrige y
+  se vuelve a correr hasta que pase.

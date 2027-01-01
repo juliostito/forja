@@ -1,0 +1,67 @@
+name: iOS tests
+
+on:
+  push:
+    branches:
+      - claude/ios-native-deepseek
+    paths:
+      - "apps/ios/**"
+      - ".github/workflows/ios-tests.yml"
+  pull_request:
+    paths:
+      - "apps/ios/**"
+      - ".github/workflows/ios-tests.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: XCTest en simulador iPhone
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Mostrar Xcode y simuladores
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available
+
+      - name: Ejecutar tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          UDID="$(xcrun simctl list devices available | grep -E '^[[:space:]]+iPhone' | grep -Eo '[0-9A-Fa-f-]{36}' | head -n 1)"
+          if [ -z "$UDID" ]; then
+            echo "No hay simulador iPhone disponible" >&2
+            exit 1
+          fi
+          echo "Simulador elegido: $UDID"
+          set -o pipefail
+          xcodebuild test \
+            -project apps/ios/Forja.xcodeproj \
+            -scheme Forja \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee "$RUNNER_TEMP/xcodebuild-test.log"
+
+      - name: Publicar resumen del log si falla
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/xcodebuild-test.log" ]; then
+            grep -E "(error:|failed|FAILED|Testing failed|BUILD FAILED)" "$RUNNER_TEMP/xcodebuild-test.log" | tail -n 80 || true
+          fi
+
+      - name: Guardar log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-test-log
+          path: ${{ runner.temp }}/xcodebuild-test.log
+          if-no-files-found: ignore
