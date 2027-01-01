@@ -8,22 +8,22 @@ final class TwelveWeekCycleTests: XCTestCase {
         return c
     }
 
-    func testCurrentPhaseMatchesEightPlusOneCycle() {
+    func testCurrentPhaseMatchesTwelveWeekCycle() {
         let start = calendar.date(from: DateComponents(year: 2026, month: 1, day: 5, hour: 12))!
         let week1 = PlanEngine.phase(on: start, startDate: start, calendar: calendar)
         XCTAssertEqual(week1.phase, 1)
         XCTAssertEqual(week1.totalWeek, 1)
         XCTAssertFalse(week1.isDeload)
 
-        let week9 = calendar.date(byAdding: .day, value: 8 * 7, to: start)!
-        let deload1 = PlanEngine.phase(on: week9, startDate: start, calendar: calendar)
+        let week6 = calendar.date(byAdding: .day, value: 5 * 7, to: start)!
+        let deload1 = PlanEngine.phase(on: week6, startDate: start, calendar: calendar)
         XCTAssertTrue(deload1.isDeload)
-        XCTAssertEqual(deload1.totalWeek, 9)
+        XCTAssertEqual(deload1.totalWeek, 6)
 
-        let week18 = calendar.date(byAdding: .day, value: 17 * 7, to: start)!
-        let deload2 = PlanEngine.phase(on: week18, startDate: start, calendar: calendar)
+        let week12 = calendar.date(byAdding: .day, value: 11 * 7, to: start)!
+        let deload2 = PlanEngine.phase(on: week12, startDate: start, calendar: calendar)
         XCTAssertTrue(deload2.isDeload)
-        XCTAssertEqual(deload2.totalWeek, 18)
+        XCTAssertEqual(deload2.totalWeek, 12)
     }
 
     func testStrengthTestWeeksContract() {

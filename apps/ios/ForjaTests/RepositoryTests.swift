@@ -243,11 +243,11 @@ final class RepositoryTests: XCTestCase {
         let start = calendar.startOfDay(for: monday)
         let profile = UserProfile(startDate: start)
 
-        // Semana 10 del plan (w = 9): Fase 2, semana 1 -> variantes de fase 2.
-        let phase2Now = calendar.date(byAdding: .day, value: 63, to: monday)!
+        // Semana 7 del plan (w = 6): Fase 2, semana 1 -> variantes de fase 2.
+        let phase2Now = calendar.date(byAdding: .day, value: 42, to: monday)!
         let repo2 = InMemoryRepository(profile: profile)
         let store2 = ForjaStore(repository: repo2, calendar: calendar, now: { phase2Now })
-        XCTAssertEqual(store2.todayKey, "2026-03-09")
+        XCTAssertEqual(store2.todayKey, "2026-02-16")
         XCTAssertEqual(store2.currentPhase.phase, 2)
         XCTAssertEqual(store2.currentPhase.weekInPhase, 1)
         let upperA2 = store2.plannedExercises(for: .upperA)
@@ -256,13 +256,13 @@ final class RepositoryTests: XCTestCase {
         XCTAssertEqual(store2.plannedExercises(for: .minimal).map(\.exercise.id), ["pu_min", "goblet_min", "row_min", "bridge_min"])
         XCTAssertEqual(store2.plannedExercises(for: .lowerA).map(\.exercise.id), ["boxsq2", "rdl2", "thrust1", "calf", "sideplank"])
 
-        // Semana 9 del plan (w = 8): descarga de Fase 1 con mitad de series.
-        let deloadNow = calendar.date(byAdding: .day, value: 56, to: monday)!
+        // Semana 6 del plan (w = 5): descarga de Fase 1 con mitad de series.
+        let deloadNow = calendar.date(byAdding: .day, value: 35, to: monday)!
         let repoDeload = InMemoryRepository(profile: profile)
         let storeDeload = ForjaStore(repository: repoDeload, calendar: calendar, now: { deloadNow })
         XCTAssertTrue(storeDeload.currentPhase.isDeload)
         XCTAssertEqual(storeDeload.currentPhase.phase, 1)
-        XCTAssertEqual(storeDeload.currentPhase.totalWeek, 9)
+        XCTAssertEqual(storeDeload.currentPhase.totalWeek, 6)
         let upperADeload = storeDeload.plannedExercises(for: .upperA)
         XCTAssertEqual(upperADeload.map(\.exercise.id), ["inc_pu", "row1", "press", "lat", "curl", "skull", "deadbug"])
         XCTAssertEqual(upperADeload.map(\.plannedSets), [2, 2, 2, 2, 2, 2, 1])

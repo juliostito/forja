@@ -295,7 +295,7 @@ enum PlanEngine {
         return PhaseInfo(
             phase: phase,
             isDeload: isDeload,
-            weekInPhase: isDeload ? nil : cycleWeek,
+            weekInPhase: isDeload ? nil : (phase == 1 ? cycleWeek : cycleWeek - 6),
             totalWeek: clamped,
             label: label
         )
