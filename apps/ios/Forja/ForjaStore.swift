@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 struct PlannedExercise: Identifiable, Equatable {
     var id: String { exercise.id }

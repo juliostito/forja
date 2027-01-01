@@ -1,0 +1,569 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A2A025231669002A3BF41665 /* ForjaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C4B9612D9C01B102183BD2 /* ForjaApp.swift */; };
+		87F82EE82BA552CB33E7D1E2 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A619D00AE37EEFD9220599 /* RootView.swift */; };
+		F09E927A25F7627C9A665B74 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CE133925FB581F536ECE7B /* Theme.swift */; };
+		4F59A6B93E1C6B96F198EB1F /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D4ADD499E1C177BAA735EE6 /* Formatting.swift */; };
+		8C0CEC0735307544B184E698 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F489F8470DA54E3812830DA /* TodayView.swift */; };
+		327EC47F98F9B00D257E8164 /* HealthImportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9C4F3D79FA0AF849CD412A /* HealthImportCard.swift */; };
+		65B49A896D117471770B3224 /* SessionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD96A8E41078116902F3F0A0 /* SessionEditorView.swift */; };
+		D86DA69EB2EB331D1DA0857D /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69D6E3EF6B7F5E0613925590 /* PlanView.swift */; };
+		DE9C50A86F8A47085BDB4254 /* ProgressTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA6300A8C92C4A6BF174DC97 /* ProgressTabView.swift */; };
+		A524A56B34ABDDD899F3C056 /* CoachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB432132D12F4BDC99C2065F /* CoachView.swift */; };
+		E34AB1E05CE7F3C7312BD52B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF7E3BE00C480D872415B926 /* Models.swift */; };
+		15E574025E7B6EAFE946F1FA /* ExerciseCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C6873318F641E3DFC8E4F0 /* ExerciseCatalog.swift */; };
+		70E60656E3D2BB94A3682E3D /* Domain.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB32BA4B05EEDA800D6D1A0 /* Domain.swift */; };
+		8843CFDC8B2A1FAF184F7381 /* HealthTextParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF2D72A66584ABA86E7892E /* HealthTextParser.swift */; };
+		3804FBAEC90FA986287C7B9E /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9578EC8DD10C468C6879591C /* Repository.swift */; };
+		3298E39EB23560FE2079AFA3 /* SwiftDataRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F09B35B4CAA465A2D004C6F /* SwiftDataRepository.swift */; };
+		16173EE360004D1F8104F872 /* ForjaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAFC94B10B9EC17C3DA8723 /* ForjaStore.swift */; };
+		4EA33B044409E67FF508ECB0 /* TrainingAdvisor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D303750041F31B8DBF648F5 /* TrainingAdvisor.swift */; };
+		2F7F27B3770792C2289C03FE /* CoachContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D6F293CEADE2005D4F9CA10 /* CoachContent.swift */; };
+		62680F6223FE9E051C607DC1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F4376965BAC5A6C95A9BA7B8 /* Assets.xcassets */; };
+		B9C6EC9486B835435779B996 /* CalibrationEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D613A53E0251A94BE5B7120 /* CalibrationEngineTests.swift */; };
+		1E190F6EE5A95473C8620CD7 /* CoachContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50722BB1EAA1C927767D8696 /* CoachContentTests.swift */; };
+		C605B011AA4657B9FA75D44B /* DumbbellAssemblyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F3C9CEDB648D8C0D495E1C9 /* DumbbellAssemblyTests.swift */; };
+		386E8CBBE97C547F9AFA3671 /* ExerciseCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50512D8E8A275DE165846073 /* ExerciseCatalogTests.swift */; };
+		36FD0FA0AB6D607FFDAA6EB4 /* HealthTextParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BAFADE62FDC5C876DBC8DF /* HealthTextParserTests.swift */; };
+		FF892D0D24EAA7ACB7171BB0 /* PhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 530CD384DCF71D348742B99B /* PhaseTests.swift */; };
+		477F7282E0001ECE6BD32B58 /* ProgressionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA56C6064E110C0D5C8633B /* ProgressionEngineTests.swift */; };
+		239A6F9DEEAB3E426979C647 /* RepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9973776A6CC57379DD2EC75D /* RepositoryTests.swift */; };
+		84D92FB43051864D4B7338D9 /* TrainingAdvisorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFB2315336E6855CEB16C30 /* TrainingAdvisorTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		442D136F2CCA8363379B51AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3435DDA2687639586BF0B70;
+			remoteInfo = Forja;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		84337AD8D27FCD69AF2C4FC2 /* Forja.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Forja.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DFDED23FA58339F9273F6C84 /* ForjaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ForjaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		20C4B9612D9C01B102183BD2 /* ForjaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForjaApp.swift"; sourceTree = "<group>"; };
+		E4A619D00AE37EEFD9220599 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootView.swift"; sourceTree = "<group>"; };
+		C7CE133925FB581F536ECE7B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme.swift"; sourceTree = "<group>"; };
+		5D4ADD499E1C177BAA735EE6 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Formatting.swift"; sourceTree = "<group>"; };
+		8F489F8470DA54E3812830DA /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TodayView.swift"; sourceTree = "<group>"; };
+		5A9C4F3D79FA0AF849CD412A /* HealthImportCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HealthImportCard.swift"; sourceTree = "<group>"; };
+		AD96A8E41078116902F3F0A0 /* SessionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SessionEditorView.swift"; sourceTree = "<group>"; };
+		69D6E3EF6B7F5E0613925590 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlanView.swift"; sourceTree = "<group>"; };
+		AA6300A8C92C4A6BF174DC97 /* ProgressTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProgressTabView.swift"; sourceTree = "<group>"; };
+		FB432132D12F4BDC99C2065F /* CoachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachView.swift"; sourceTree = "<group>"; };
+		BF7E3BE00C480D872415B926 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
+		A1C6873318F641E3DFC8E4F0 /* ExerciseCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseCatalog.swift"; sourceTree = "<group>"; };
+		FEB32BA4B05EEDA800D6D1A0 /* Domain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Domain.swift"; sourceTree = "<group>"; };
+		7DF2D72A66584ABA86E7892E /* HealthTextParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HealthTextParser.swift"; sourceTree = "<group>"; };
+		9578EC8DD10C468C6879591C /* Repository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Repository.swift"; sourceTree = "<group>"; };
+		8F09B35B4CAA465A2D004C6F /* SwiftDataRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftDataRepository.swift"; sourceTree = "<group>"; };
+		CEAFC94B10B9EC17C3DA8723 /* ForjaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForjaStore.swift"; sourceTree = "<group>"; };
+		0D303750041F31B8DBF648F5 /* TrainingAdvisor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrainingAdvisor.swift"; sourceTree = "<group>"; };
+		9D6F293CEADE2005D4F9CA10 /* CoachContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachContent.swift"; sourceTree = "<group>"; };
+		F4376965BAC5A6C95A9BA7B8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8D613A53E0251A94BE5B7120 /* CalibrationEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CalibrationEngineTests.swift"; sourceTree = "<group>"; };
+		50722BB1EAA1C927767D8696 /* CoachContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoachContentTests.swift"; sourceTree = "<group>"; };
+		3F3C9CEDB648D8C0D495E1C9 /* DumbbellAssemblyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DumbbellAssemblyTests.swift"; sourceTree = "<group>"; };
+		50512D8E8A275DE165846073 /* ExerciseCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseCatalogTests.swift"; sourceTree = "<group>"; };
+		F5BAFADE62FDC5C876DBC8DF /* HealthTextParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HealthTextParserTests.swift"; sourceTree = "<group>"; };
+		530CD384DCF71D348742B99B /* PhaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhaseTests.swift"; sourceTree = "<group>"; };
+		CBA56C6064E110C0D5C8633B /* ProgressionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProgressionEngineTests.swift"; sourceTree = "<group>"; };
+		9973776A6CC57379DD2EC75D /* RepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RepositoryTests.swift"; sourceTree = "<group>"; };
+		3AFB2315336E6855CEB16C30 /* TrainingAdvisorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrainingAdvisorTests.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6EFAB1ECC0D092E20FE51FCD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		54AB89D79F92BD2966E41BD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				82CF2A43A7100F086D7FCFDD /* Forja */,
+				A0937472EE5878FA82CB0F7E /* ForjaTests */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		82CF2A43A7100F086D7FCFDD /* Forja */ = {
+			isa = PBXGroup;
+			children = (
+				20C4B9612D9C01B102183BD2 /* ForjaApp.swift */,
+				E4A619D00AE37EEFD9220599 /* RootView.swift */,
+				C7CE133925FB581F536ECE7B /* Theme.swift */,
+				5D4ADD499E1C177BAA735EE6 /* Formatting.swift */,
+				8F489F8470DA54E3812830DA /* TodayView.swift */,
+				5A9C4F3D79FA0AF849CD412A /* HealthImportCard.swift */,
+				AD96A8E41078116902F3F0A0 /* SessionEditorView.swift */,
+				69D6E3EF6B7F5E0613925590 /* PlanView.swift */,
+				AA6300A8C92C4A6BF174DC97 /* ProgressTabView.swift */,
+				FB432132D12F4BDC99C2065F /* CoachView.swift */,
+				BF7E3BE00C480D872415B926 /* Models.swift */,
+				A1C6873318F641E3DFC8E4F0 /* ExerciseCatalog.swift */,
+				FEB32BA4B05EEDA800D6D1A0 /* Domain.swift */,
+				7DF2D72A66584ABA86E7892E /* HealthTextParser.swift */,
+				9578EC8DD10C468C6879591C /* Repository.swift */,
+				8F09B35B4CAA465A2D004C6F /* SwiftDataRepository.swift */,
+				CEAFC94B10B9EC17C3DA8723 /* ForjaStore.swift */,
+				0D303750041F31B8DBF648F5 /* TrainingAdvisor.swift */,
+				9D6F293CEADE2005D4F9CA10 /* CoachContent.swift */,
+				F4376965BAC5A6C95A9BA7B8 /* Assets.xcassets */,
+			);
+			path = Forja;
+			sourceTree = "<group>";
+		};
+		A0937472EE5878FA82CB0F7E /* ForjaTests */ = {
+			isa = PBXGroup;
+			children = (
+				8D613A53E0251A94BE5B7120 /* CalibrationEngineTests.swift */,
+				50722BB1EAA1C927767D8696 /* CoachContentTests.swift */,
+				3F3C9CEDB648D8C0D495E1C9 /* DumbbellAssemblyTests.swift */,
+				50512D8E8A275DE165846073 /* ExerciseCatalogTests.swift */,
+				F5BAFADE62FDC5C876DBC8DF /* HealthTextParserTests.swift */,
+				530CD384DCF71D348742B99B /* PhaseTests.swift */,
+				CBA56C6064E110C0D5C8633B /* ProgressionEngineTests.swift */,
+				9973776A6CC57379DD2EC75D /* RepositoryTests.swift */,
+				3AFB2315336E6855CEB16C30 /* TrainingAdvisorTests.swift */,
+			);
+			path = ForjaTests;
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84337AD8D27FCD69AF2C4FC2 /* Forja.app */,
+				DFDED23FA58339F9273F6C84 /* ForjaTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E3435DDA2687639586BF0B70 /* Forja */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 16419E460ABF390A1CD37EDF /* Build configuration list for PBXNativeTarget "Forja" */;
+			buildPhases = (
+				4821909E9BF9E73E471FEA84 /* Sources */,
+				6EFAB1ECC0D092E20FE51FCD /* Frameworks */,
+				F667297ED3AB90EAC07798D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Forja;
+			productName = Forja;
+			productReference = 84337AD8D27FCD69AF2C4FC2 /* Forja.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A700229C3AC2DAE057FE5B27 /* ForjaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CCBB88CA9B91E87823B52820 /* Build configuration list for PBXNativeTarget "ForjaTests" */;
+			buildPhases = (
+				BDA9E329ACCE0E746140CA84 /* Sources */,
+				54AB89D79F92BD2966E41BD8 /* Frameworks */,
+				25B7C02526925672442B0E39 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				211FFEEEA55F99619E5D2EA3 /* PBXTargetDependency */,
+			);
+			name = ForjaTests;
+			productName = ForjaTests;
+			productReference = DFDED23FA58339F9273F6C84 /* ForjaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E3435DDA2687639586BF0B70 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					A700229C3AC2DAE057FE5B27 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E3435DDA2687639586BF0B70;
+					};
+				};
+			};
+			buildConfigurationList = 8CB014CF6CC51EFAF0098F2A /* Build configuration list for PBXProject "Forja" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70 /* Forja */,
+				A700229C3AC2DAE057FE5B27 /* ForjaTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F667297ED3AB90EAC07798D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62680F6223FE9E051C607DC1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		25B7C02526925672442B0E39 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4821909E9BF9E73E471FEA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2A025231669002A3BF41665 /* ForjaApp.swift in Sources */,
+				87F82EE82BA552CB33E7D1E2 /* RootView.swift in Sources */,
+				F09E927A25F7627C9A665B74 /* Theme.swift in Sources */,
+				4F59A6B93E1C6B96F198EB1F /* Formatting.swift in Sources */,
+				8C0CEC0735307544B184E698 /* TodayView.swift in Sources */,
+				327EC47F98F9B00D257E8164 /* HealthImportCard.swift in Sources */,
+				65B49A896D117471770B3224 /* SessionEditorView.swift in Sources */,
+				D86DA69EB2EB331D1DA0857D /* PlanView.swift in Sources */,
+				DE9C50A86F8A47085BDB4254 /* ProgressTabView.swift in Sources */,
+				A524A56B34ABDDD899F3C056 /* CoachView.swift in Sources */,
+				E34AB1E05CE7F3C7312BD52B /* Models.swift in Sources */,
+				15E574025E7B6EAFE946F1FA /* ExerciseCatalog.swift in Sources */,
+				70E60656E3D2BB94A3682E3D /* Domain.swift in Sources */,
+				8843CFDC8B2A1FAF184F7381 /* HealthTextParser.swift in Sources */,
+				3804FBAEC90FA986287C7B9E /* Repository.swift in Sources */,
+				3298E39EB23560FE2079AFA3 /* SwiftDataRepository.swift in Sources */,
+				16173EE360004D1F8104F872 /* ForjaStore.swift in Sources */,
+				4EA33B044409E67FF508ECB0 /* TrainingAdvisor.swift in Sources */,
+				2F7F27B3770792C2289C03FE /* CoachContent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BDA9E329ACCE0E746140CA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9C6EC9486B835435779B996 /* CalibrationEngineTests.swift in Sources */,
+				1E190F6EE5A95473C8620CD7 /* CoachContentTests.swift in Sources */,
+				C605B011AA4657B9FA75D44B /* DumbbellAssemblyTests.swift in Sources */,
+				386E8CBBE97C547F9AFA3671 /* ExerciseCatalogTests.swift in Sources */,
+				36FD0FA0AB6D607FFDAA6EB4 /* HealthTextParserTests.swift in Sources */,
+				FF892D0D24EAA7ACB7171BB0 /* PhaseTests.swift in Sources */,
+				477F7282E0001ECE6BD32B58 /* ProgressionEngineTests.swift in Sources */,
+				239A6F9DEEAB3E426979C647 /* RepositoryTests.swift in Sources */,
+				84D92FB43051864D4B7338D9 /* TrainingAdvisorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		211FFEEEA55F99619E5D2EA3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3435DDA2687639586BF0B70 /* Forja */;
+			targetProxy = 442D136F2CCA8363379B51AC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		92E165A9035A603BE73D2E62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E1D3BBA94590957B0374D6E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		82000B87E0EC13AD7FD6DA43 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Forja;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juliostito.forja;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		16ACE556BD5CA3C51FD3F043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Forja;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juliostito.forja;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		90F4E5D4D3BBBEA0FD776229 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juliostito.forja.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Forja.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Forja";
+			};
+			name = Debug;
+		};
+		FD26A3177CD7F198D7EFE79E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juliostito.forja.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Forja.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Forja";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8CB014CF6CC51EFAF0098F2A /* Build configuration list for PBXProject "Forja" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				92E165A9035A603BE73D2E62 /* Debug */,
+				E1D3BBA94590957B0374D6E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		16419E460ABF390A1CD37EDF /* Build configuration list for PBXNativeTarget "Forja" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82000B87E0EC13AD7FD6DA43 /* Debug */,
+				16ACE556BD5CA3C51FD3F043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CCBB88CA9B91E87823B52820 /* Build configuration list for PBXNativeTarget "ForjaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90F4E5D4D3BBBEA0FD776229 /* Debug */,
+				FD26A3177CD7F198D7EFE79E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

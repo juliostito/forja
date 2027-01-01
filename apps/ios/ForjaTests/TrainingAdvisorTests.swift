@@ -164,10 +164,13 @@ final class TrainingAdvisorTests: XCTestCase {
         XCTAssertEqual(TrainingStats.weekCount(days: week, now: date(2026, 1, 8, hour: 20), calendar: calendar), 3)
         XCTAssertEqual(TrainingStats.weekCount(days: week, now: date(2026, 1, 5, hour: 5), calendar: calendar), 1)
 
-        // El lunes 12 ya es otra semana.
-        let next = records([done("2026-01-11"), done("2026-01-12"), done("2026-01-05")])
+        // El domingo 11 sigue en la misma semana (lunes 5 a domingo 11); el lunes 12 abre otra.
+        let next = records([done("2026-01-11"), done("2026-01-12")])
         XCTAssertEqual(TrainingStats.weekCount(days: next, now: date(2026, 1, 11, hour: 20), calendar: calendar), 0)
         XCTAssertEqual(TrainingStats.weekCount(days: next, now: date(2026, 1, 12, hour: 20), calendar: calendar), 1)
+        // Un registro del lunes de la semana en curso sí cuenta el domingo.
+        let withMonday = records([done("2026-01-05"), done("2026-01-11"), done("2026-01-12")])
+        XCTAssertEqual(TrainingStats.weekCount(days: withMonday, now: date(2026, 1, 11, hour: 20), calendar: calendar), 1)
     }
 
     // MARK: - sessionsDone / personalRecords

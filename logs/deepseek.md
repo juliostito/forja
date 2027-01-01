@@ -194,3 +194,105 @@ con Node contra las funciones equivalentes de la PWA; no hay salida de XCTest.
   si hace falta.
 - La alerta de "fallaste la sesión anterior" de la PWA no se replica en Hoy; se muestra el
   estado del día y la racha en Progreso.
+
+## Fase 3: pantallas SwiftUI, app y proyecto Xcode
+
+**Qué haré**: crear la app SwiftUI (`ForjaApp`), el contenedor de pestañas Hoy / Plan /
+Progreso / Coach, el editor de sesión con registro de series (peso, reps, RPE, dolor lumbar
+y técnica), la tarjeta de Salud por portapapeles, la calibración de 1RM, el historial y los
+textos fijos del Coach; generar `Forja.xcodeproj` con el target de la app y el de tests,
+`Assets.xcassets` y el README de `apps/ios/`.
+
+**Archivos**:
+- `apps/ios/Forja/ForjaApp.swift`, `RootView.swift`, `Theme.swift`, `Formatting.swift`
+- `apps/ios/Forja/TodayView.swift`, `SessionEditorView.swift`, `HealthImportCard.swift`
+- `apps/ios/Forja/PlanView.swift`, `ProgressTabView.swift`, `CoachView.swift`
+- `apps/ios/Forja/Assets.xcassets/...`
+- `apps/ios/Forja.xcodeproj/project.pbxproj`
+- `apps/ios/README.md`
+
+**Criterios de aceptación**:
+- La app abre con 4 pestañas: Hoy, Plan, Progreso y Coach; sin pestaña de Nutrición.
+- Hoy muestra la sesión del día (o descanso activo), la fase/descarga, los ejercicios con
+  su dosis y sugerencia de carga, y accesos para iniciar la sesión o la versión mínima de
+  15 minutos; la salud se importa pegando el texto `FORJA;...` del portapapeles (botón de
+  pegar del sistema y pegado manual), nunca con HealthKit.
+- El editor de sesión permite guardar/borrar series con peso, reps, RPE 1–10, lumbar 0–10 y
+  técnica buena; muestra pistas, alerta lumbar, alternativa y el mensaje de progresión.
+- Progreso permite guardar/borrar peso, calibrar 1RM y ver récords e historial.
+- Coach muestra solo los 8 textos fijos de la PWA; nada de IA ni revisión dinámica.
+- El proyecto no tiene entitlements ni capabilities de pago, ni notificaciones push, ni
+  HealthKit. Firma automática sin equipo fijado.
+- Todo lo Swift queda **no verificado en Xcode** en esta máquina.
+
+### Cierre de Fase 3 (01-01-2027)
+
+**Hecho**:
+- App SwiftUI: `ForjaApp.swift` (contenedor SwiftData con respaldo en memoria si falla la
+  apertura), `RootView.swift` (4 pestañas: Hoy, Plan, Progreso, Coach), `Theme.swift` y
+  `Formatting.swift`.
+- `TodayView.swift`: fecha, fase/semana, racha y sesiones de la semana, sesión del día con
+  ejercicios planificados, botones de sesión y versión mínima de 15 min, tarjeta de descanso
+  activo, números del día y Salud.
+- `HealthImportCard.swift`: pega el texto del atajo desde el portapapeles (`UIPasteboard`,
+  botón "Pegar de Salud"), pegado manual con `TextEditor`, vista de los 6 valores de hoy y
+  aviso de resultado. Sin HealthKit.
+- `SessionEditorView.swift`: tarjetas por ejercicio con objetivo, sugerencia de carga, filas
+  de serie registrada/por registrar, mensaje de progresión en vivo, desglose de técnica/alerta
+  lumbar/alternativa, notas del día, temporizador de descanso (90 s; 45 s en isométricos,
+  arranca automático al guardar una serie) y hoja `SetEditorView` con peso (campo decimal),
+  reps/segundos, RPE 1–10, dolor lumbar 0–10 con aviso sobre 3, técnica buena, armado de
+  discos y borrado de serie.
+- `PlanView.swift`: ficha de fase, semana tipo, tarjetas desplegables por sesión con la fase
+  aplicada, reglas de progresión y equipo, reglas lumbares, ajustes de perfil editables con
+  validación y nota de que los avisos push siguen en la PWA.
+- `ProgressTabView.swift`: resumen (racha, semana, sesiones, peso), peso corporal con
+  mini-gráfico, validación, lista y borrado, objetivos diarios, calibración de 1RM con
+  resultado, desglose y lista de calibraciones, medallas, mejores marcas e historial;
+  `HistoryDayView` muestra y borra series de un día.
+- `CoachView.swift`: solo los 8 temas fijos de `CoachContent`, desplegables y con aviso de que
+  no hay IA en esta fase.
+- Recursos: `Assets.xcassets` (AccentColor naranja y AppIcon 1024×1024 generado por script).
+- Proyecto Xcode: `apps/ios/Forja.xcodeproj/project.pbxproj` explícito (objectVersion 56,
+  targets `Forja` y `ForjaTests`, iOS 17.0, Swift 5.0, `SWIFT_STRICT_CONCURRENCY = minimal`),
+  esquema compartido `Forja.xcscheme` y `apps/ios/README.md`.
+- Correcciones detectadas al revisar: faltaba `import Combine` en `ForjaStore.swift`; un test
+  de `weekCount` esperaba 0 cuando el lunes de esa misma semana sí contaba (corregido a 1 y
+  añadido caso); se reescribieron closures sobre tuplas en `TrainingAdvisor.swift` y
+  `ForEach` sobre tuplas para no depender de key paths a elementos de tupla.
+- La sección **Corrección** se aplica completa: sin HealthKit, sin notificaciones push, sin
+  cuenta de pago ni entitlements/capabilities, `CODE_SIGN_STYLE = Automatic` sin
+  `DEVELOPMENT_TEAM` y persistencia local SwiftData detrás de `ForjaRepository` + `ForjaStore`.
+
+**Pruebas**:
+- Ningún test XCTest ejecutado: esta máquina es Windows y no tiene Swift, Xcode ni
+  `xcodebuild`. Todo el código Swift y el proyecto quedan **no verificados en Xcode**.
+- Comprobación estática del `project.pbxproj`: llaves y paréntesis balanceados; los 19
+  archivos Swift de la app, los 9 de tests y `Assets.xcassets` están referenciados; sin
+  `DEVELOPMENT_TEAM`, `CODE_SIGN_ENTITLEMENTS`, `HealthKit`, `NSHealth` ni `UIBackgroundModes`.
+- La lógica pura no cambió en esta fase salvo el arreglo de `TrainingAdvisor` (ya validado por
+  lectura contra los tests); no hay salida de compilador que reportar.
+
+**Decisiones**:
+- `project.pbxproj` explícito en vez de `PBXFileSystemSynchronizedRootGroup` para que abra en
+  Xcode 15 y 16; sin `.xcconfig` ni CocoaPods/SPM (no hacen falta dependencias).
+- `PRODUCT_BUNDLE_IDENTIFIER = com.juliostito.forja` y `com.juliostito.forja.tests` como
+  punto de partida; el README explica cómo cambiarlo si el Apple ID gratuito no firma ese id.
+- `TARGETED_DEVICE_FAMILY = 1` (solo iPhone) y orientación vertical; sin iPad ni Mac.
+- La app degrada a `InMemoryRepository` si SwiftData no abre el contenedor, para no cerrarse;
+  en uso normal siempre usa `SwiftDataRepository`.
+- La calibración solo se ofrece para ejercicios de kg con mancuernas; el resto no aplica.
+- En `Progreso` el gráfico de peso es una polilínea propia (`WeightSparkline`) para no añadir
+  el framework Charts; se muestran los últimos 14 pesos y los últimos 30 días del historial.
+- No se copiaron de la PWA: fotos de progreso, compañero, copia de seguridad, tarjeta de
+  avisos push, hábitos/proteína ni reseña semanal dinámica en Coach.
+- El editor de sesión trabaja sobre el día de hoy y la fase actual; el historial permite
+  revisar y borrar series de días pasados.
+
+**Dudas**:
+- El `AppIcon.png` y el color de acento son provisionales; se pueden reemplazar por arte
+  propio sin tocar código.
+- Si Xcode muestra avisos de concurrencia al compilar, poner `SWIFT_VERSION = 6.0` o subir
+  `SWIFT_STRICT_CONCURRENCY` requerirá revisar `ForjaApp.init` y los previews.
+- Si se quiere editar series de días pasados (no solo borrarlas) o iniciar sesión en día de
+  descanso con un tipo distinto a la versión mínima, habrá que ampliar `SessionEditorView`.

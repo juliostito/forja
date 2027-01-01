@@ -155,10 +155,17 @@ enum TrainingStats {
                 best[set.exerciseID] = (score, set.weight, set.reps, dayKey)
             }
         }
-        let order = Dictionary(uniqueKeysWithValues: ExerciseCatalog.all.enumerated().map { ($1.id, $0) })
-        return best.compactMap { id, value -> PersonalRecord? in
-            guard let exercise = ExerciseCatalog.exercise(id) else { return nil }
-            return PersonalRecord(exercise: exercise, weight: value.weight, reps: value.reps, dayKey: value.dayKey)
+        let order = Dictionary(uniqueKeysWithValues: ExerciseCatalog.all.enumerated().map { item in
+            (item.element.id, item.offset)
+        })
+        return best.compactMap { pair -> PersonalRecord? in
+            guard let exercise = ExerciseCatalog.exercise(pair.key) else { return nil }
+            return PersonalRecord(
+                exercise: exercise,
+                weight: pair.value.weight,
+                reps: pair.value.reps,
+                dayKey: pair.value.dayKey
+            )
         }.sorted { (order[$0.exercise.id] ?? 0) < (order[$1.exercise.id] ?? 0) }
     }
 }
