@@ -296,3 +296,22 @@ textos fijos del Coach; generar `Forja.xcodeproj` con el target de la app y el d
   `SWIFT_STRICT_CONCURRENCY` requerirá revisar `ForjaApp.init` y los previews.
 - Si se quiere editar series de días pasados (no solo borrarlas) o iniciar sesión en día de
   descanso con un tipo distinto a la versión mínima, habrá que ampliar `SessionEditorView`.
+
+## Confirmación final de la corrección
+
+Al cerrar la Fase 3 se confirma que la sección **Corrección** quedó aplicada en el código y el
+proyecto:
+
+1. **Sin HealthKit**: no hay `import HealthKit`, ni claves `NSHealth*`, ni entitlements.
+   `HealthImportCard.swift` lee el texto del atajo desde el portapapeles o pegado a mano y lo
+   pasa por `HealthTextParser` (réplica de `parseHealth`).
+2. **Sin notificaciones push**: no hay `UNUserNotificationCenter`, `aps-environment`,
+   `UIBackgroundModes` ni entitlements.
+3. **Sin cuenta de pago**: `project.pbxproj` usa `CODE_SIGN_STYLE = Automatic`, no define
+   `DEVELOPMENT_TEAM` y no tiene `CODE_SIGN_ENTITLEMENTS` ni capabilities. README explica la
+   firma con Apple ID gratuito y el bundle id editable.
+4. **Persistencia**: `SwiftDataRepository` implementa `ForjaRepository`; `ForjaStore` es la
+   capa observable que usan todas las vistas; `InMemoryRepository` cubre tests y previews.
+   Ninguna vista importa SwiftData.
+5. Tests XCTest y proyecto Xcode quedan **no verificados en Xcode** (máquina Windows sin Swift
+   ni Xcode); validación alternativa de la lógica con Node documentada en Fase 1.
