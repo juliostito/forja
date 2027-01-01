@@ -42,7 +42,7 @@ jobs:
           fi
           echo "Simulador elegido: $UDID"
           set -o pipefail
-          xcodebuild test \
+          xcodebuild test -quiet \
             -project apps/ios/Forja.xcodeproj \
             -scheme Forja \
             -destination "platform=iOS Simulator,id=$UDID" \
@@ -55,7 +55,9 @@ jobs:
         shell: bash
         run: |
           if [ -f "$RUNNER_TEMP/xcodebuild-test.log" ]; then
-            grep -E "(error:|failed|FAILED|Testing failed|BUILD FAILED|warning:)" "$RUNNER_TEMP/xcodebuild-test.log" | head -n 50 | while IFS= read -r line; do
+            grep -E "(Test Case .*(failed|passed)|Testing failed|error:|failed \\(|BUILD FAILED|Executed [0-9]+ tests)" "$RUNNER_TEMP/xcodebuild-test.log" \
+              | grep -Ev "CoreData:|appintentsmetadataprocessor|Node.js 20" \
+              | tail -n 10 | while IFS= read -r line; do
               echo "::error::$line"
             done || true
           fi
