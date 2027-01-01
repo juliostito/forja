@@ -14,7 +14,7 @@ enum HealthTextParser {
             // Equivalente a /^\s*([a-záéíóúñ]+)\s*[=:]\s*(.+)$/i de la PWA:
             // `\s*` consume espacios (incluido \r) al principio y junto al separador,
             // pero `(.+)` no acepta caracteres de salto de línea dentro del valor.
-            let trimmed = part.drop(while: { $0.isWhitespace })
+            let trimmed = String(part.drop(while: { $0.isWhitespace }))
             guard !trimmed.isEmpty, let separator = firstSeparator(in: trimmed) else { continue }
             let rawKey = trimmed[..<separator].trimmingCharacters(in: .whitespacesAndNewlines)
             let rest = trimmed[trimmed.index(after: separator)...]
