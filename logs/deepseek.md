@@ -120,3 +120,77 @@ tests XCTest para toda esa lógica.
 - "Descargas cada 9 y 18 semanas": la PWA sigue con descarga cada 9 semanas después de la
   semana 18 (27, 36…). Se replicó tal cual; avisar si solo deben ser las semanas 9 y 18.
 - Si el video pide lastre en la elevación de talones en escalón, cambiar `calf` a kg.
+
+## Fase 2: persistencia local, repositorio y capa de estado
+
+**Qué haré**: definir `ForjaRepository` (protocolo `@MainActor`) con una implementación
+SwiftData local y una en memoria para tests/previews; crear `ForjaStore` (`ObservableObject`)
+que cargue y guarde perfil, días con series, calibraciones, pesos y salud; añadir la lógica
+pura de sugerencias de carga, rachas, récords y objetivos (`TrainingAdvisor`, `TrainingStats`,
+`PlanTargets`) y los textos fijos del Coach (`CoachContent`). Nada de HealthKit, push ni
+entitlements.
+
+**Archivos**:
+- `apps/ios/Forja/Repository.swift` (protocolo, `UserProfile`, `WeightEntry`, `InMemoryRepository`)
+- `apps/ios/Forja/SwiftDataRepository.swift` (modelos `@Model` y almacén SwiftData)
+- `apps/ios/Forja/ForjaStore.swift` (estado observable y acciones)
+- `apps/ios/Forja/TrainingAdvisor.swift` (sugerencia de carga, rachas, récords, objetivos)
+- `apps/ios/Forja/CoachContent.swift` (los 8 textos fijos de `TOPICS`)
+- `apps/ios/ForjaTests/RepositoryTests.swift`
+- `apps/ios/ForjaTests/TrainingAdvisorTests.swift`
+
+**Criterios de aceptación**:
+- La UI solo habla con `ForjaStore`; cambiar de SwiftData a Supabase será cambiar la
+  implementación de `ForjaRepository`.
+- Guardar un día reemplaza sus series del mismo ejercicio/índice sin duplicar; borrar la
+  última serie de un día elimina el registro del día.
+- Peso válido solo entre 30 y 300 kg (redondeado a 0,1). Salud parsea el texto pegado y,
+  si trae peso válido, también lo guarda como peso del día (igual que la PWA).
+- Rachas y conteo semanal replican `streak()` y `weekCount()` de la PWA (días de entreno
+  lunes, martes, jueves y viernes; hoy sin hacer no rompe la racha).
+- Tests XCTest escritos (no ejecutables aquí sin Xcode; se marcan como no verificados).
+
+### Cierre de Fase 2 (01-01-2027)
+
+**Hecho**:
+- `Repository.swift`: `UserProfile`, `WeightEntry`, protocolo `@MainActor ForjaRepository`
+  e `InMemoryRepository` (tests/previews).
+- `SwiftDataRepository.swift`: modelos `@Model` (`SDProfile`, `SDWorkoutDay`, `SDCalibration`,
+  `SDWeight`, `SDHealth`) y `SwiftDataRepository`. Las series del día se guardan como JSON
+  en `SDWorkoutDay.setsData`; el resto son columnas simples con clave única por día/ejercicio.
+  `makeContainer(inMemory:)` sirve para la app y para previews.
+- `ForjaStore.swift`: estado observable con perfil, días, calibraciones, pesos y salud;
+  acciones `saveSet`, `deleteSet`, `updateNotes`, `saveCalibration`, `saveWeight`,
+  `deleteWeight`, `importHealth`, `saveProfile`; consultas de fase, ejercicios planificados,
+  sugerencias, progresión de hoy, racha, semana, PRs y objetivos.
+- `TrainingAdvisor.swift`: `lastSets`, `suggest` (reutiliza `ProgressionEngine`),
+  `TrainingStats` (streak, weekCount, sessionsDone, personalRecords) y `PlanTargets`
+  (Mifflin-St Jeor y meta de pasos de la PWA).
+- `CoachContent.swift`: los 8 temas fijos de `TOPICS` con el porqué, la proteína y la meta de
+  pasos interpolados igual que la PWA.
+- Tests nuevos: `RepositoryTests.swift` (store + repositorio en memoria) y
+  `TrainingAdvisorTests.swift`, `CoachContentTests.swift`.
+
+**Pruebas**: ningún test ejecutado (sin Swift/Xcode en Windows). Siguen **no verificados en
+Xcode**. La lógica de `TrainingStats`, `PlanTargets` y `CoachContent` se contrastó a mano y
+con Node contra las funciones equivalentes de la PWA; no hay salida de XCTest.
+
+**Decisiones**:
+- El protocolo es `@MainActor` para que SwiftData (`ModelContext`) y la UI compartan actor sin
+  saltos; el repositorio remoto futuro (Supabase) tendrá que adaptarse a esa firma.
+- `importHealth` guarda el snapshot de hoy y, si el peso parseado está entre 30 y 300 kg,
+  también lo registra como peso del día (igual que `applyHealth` de la PWA).
+- `latestWeight` ignora pesos con fecha futura; si no hay pesos usa `startWeight`.
+- La calibración solo se aplica como sugerencia cuando no hay historial previo del ejercicio;
+  si ya hay series registradas manda la última sesión (y la calibración queda visible en
+  Progreso). Se puede recalibrar cuando se quiera.
+- Las series se guardan con RPE (1–10), dolor lumbar (0–10) y marca de técnica buena; los
+  valores fuera de rango se recortan en `saveSet`.
+- Se eliminó el "saltar sesión" y los hábitos/proteína de la PWA: no estaban en el encargo
+  de 4 pestañas (Hoy, Plan, Progreso, Coach) y la salud entra por texto pegado.
+
+**Dudas**:
+- No hay forma de borrar una calibración desde la interfaz (solo recalibrar); se puede añadir
+  si hace falta.
+- La alerta de "fallaste la sesión anterior" de la PWA no se replica en Hoy; se muestra el
+  estado del día y la racha en Progreso.
